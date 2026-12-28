@@ -64,16 +64,38 @@ setSound(defaultSound);
 playMusic();
 const sd=i=>'<img src="assets/sd'+i+'.webp" alt="'+people[i][0]+'">';
 const lineup=()=>'<span class="pixels">'+people.map((_,i)=>sd(i)).join('')+'</span>';
-function popup(title,html,large=false){$('#title').textContent=title;$('#inside').innerHTML=html;dlg.classList.toggle('large',large);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#close').focus();beep(880)}
+function popup(title,html,large=false){dlg.classList.toggle('id-view',html.startsWith('<article class="student-id">'));dlg.setAttribute('aria-label',title);$('#title').textContent=title;$('#inside').innerHTML=html;dlg.classList.toggle('large',large);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#close').focus();beep(880)}
 function closePop(){dlg.close();if(pending){pending=false;secret=true;popup('HEART CONNECT.exe','<h3>……취향이 참 한결같으시네요.</h3><button class="option" data-back>돌아가기</button>')}}
 dlg.oncancel=e=>{e.preventDefault();closePop()};
 const photo=i=>'<button class="print" data-id="'+i+'"><img src="assets/c'+i+'.webp" alt="">'+people[i][0]+'</button>';
 const photos=ids=>ids.map(photo).join('');
+const types=['ISTP','ESTP','ESTJ','ENTP','ISFP','ENTP','ESFP','ENFJ'];
+function studentCard(i){
+  const [name,grade,h,date,club,line,desc]=people[i];
+  const field=(label,value)=>`<div class="id-field"><dt>${label}</dt><dd>${value}</dd></div>`;
+  const spark=`<svg aria-hidden="true" class="id-spark" viewBox="0 0 36 25" shape-rendering="crispEdges">
+    <path fill="#fff" stroke="#fc8fbc" d="M2 17h3v-3h3v3h3v3H8v3H5v-3H2z"/>
+    <path fill="#ffec77" stroke="#f6a450" d="M13 2h4v4h3v2h4v4h-4v2h-3v4h-4v-4h-3v-2H6V8h4V6h3z"/>
+    <path fill="white" d="M13 6h2v2h-2zm-3 2h3v2h-3z"/>
+    <path fill="#aaeeff" stroke="#719cdb" d="M28 11h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>`;
+  return `<article class="student-id">
+    <div class="id-card">
+      <div class="id-heading"><strong>♥ 천화고등학교</strong><span>학 생 증</span></div>
+      <div class="id-face"><img src="assets/c${i}.webp" alt="${name} 증명사진">${spark}</div>
+      <dl class="id-core">${field('성명',name)}${field('학년 · 반',grade)}${field('동아리',club)}</dl>
+      <dl class="id-row">${field('생일',date)}${field('신장',h)}${field('MBTI',types[i])}</dl>
+      <div class="id-foot"><i aria-hidden="true"></i> CHEONHWA HIGH SCHOOL</div>
+      <div class="id-doll" aria-hidden="true"><img src="assets/sd${i}.webp" alt=""></div>
+      <span class="id-hearts" aria-hidden="true">♥<small>♥</small></span>
+    </div>
+    <div class="id-note"><strong>“${line}”</strong><p>${desc}</p></div>
+    <button class="option" data-back>확인</button>
+  </article>`;
+}
 function person(i,yes=false){
 if(i>2&&!yes&&!seen.has(i))return popup('⚠ SYSTEM','<h3>해당 캐릭터는 공략 대상이 아닙니다.</h3><p>'+(seen.size?'메인 캐릭터들의 프로필은 모두 확인하셨나요? (˶ᵔ ᵕ ᵔ˶)♡<br>':'')+'그래도 확인하시겠습니까?</p><button class="option" data-yes="'+i+'">YES</button><button class="option" data-back>NO</button>');
 if(i>2){seen.add(i);if(seen.size===5&&!secret)pending=true}
-let [name,grade,h,date,club,line,desc]=people[i];
-popup((i<3?'MAIN':'NPC')+' / '+name,'<div class="spread"><img src="assets/c'+i+'.webp" alt="'+name+'"><div><h2>'+name+'</h2>'+grade+'<br>'+h+' · '+date+'<br>'+club+'</div></div><h3>“'+line+'”</h3><p>'+desc+'</p><button class="option" data-back>확인</button>')}
+popup(people[i][0]+' 학생증',studentCard(i))}
 const launch=()=>PLAY_URL?'<a href="'+PLAY_URL+'" class="cta">▶ GAME START</a>':'<a href="#prologue" class="cta">▶ PROLOGUE</a>';
 function home(){return desktop('<section class="hero"><div class="intro"><img class="logo" src="assets/logo.webp" alt="하트 커넥트.exe"><h1>올봄, 당신의 첫사랑이 시작됩니다.</h1>'+launch()+'</div><div class="photos"><div id="trio">'+photos([1,0,2])+'</div><span class="star s1">✦</span><span class="star s2">♥</span></div></section>','<div class="news"><div><h2>NEWS</h2><a href="#prologue"><small>03.05</small> 프롤로그 웹툰 공개!　›</a><a href="#character"><small>03.04</small> 천화고 학생 명부 업데이트　›</a><a href="#school"><small>03.02</small> 신입생을 위한 교내 지도와 학사일정　›</a></div><a class="banner" href="#special">'+lineup()+'<b>♡ 오늘의 짝꿍 뽑기　▶</b></a></div>')}
 const rules=[['/일정','앞으로의 학교 일정 확인'],['/단톡','단체 채팅방 엿보기'],['/교내평판','학교에 퍼진 내 소문 확인'],['/폰','휴대폰 확인'],['/인스타','친구들의 SNS 구경하기'],['/천대숲','천화고 익명 게시판 열기'],['/요약','지금까지의 이야기 정리'],['/점검','진행 상황 점검'],['/사건','새로운 사건을 일으켜 이야기 진행'],['/시스템끄기','LOAD에서 게임 시스템을 끄고 일반 학원물로 전환']];

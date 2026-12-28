@@ -63,3 +63,39 @@ header{padding:6px 8px}header a{font-size:13px}
 @media(min-width:951px){aside{align-self:stretch;grid-template-rows:auto auto minmax(142px,1fr)}.bestie{display:flex;flex-direction:column}#message{margin:auto 0}}
 @media(max-width:760px){.bestie{grid-row:2}.strip .lights{font-size:15px;letter-spacing:0}}
 img[src^="assets/sd"]{image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* 천화고 학생증 */
+dialog.id-view{width:min(720px,96vw);max-width:none;border:0;background:none;box-shadow:none;overflow-x:hidden;overscroll-behavior:contain}
+.id-view::backdrop{background:#302448a8}
+.id-view .bar{position:relative;border:none;background:none;box-shadow:none;padding:0 3% 0 0;justify-content:end}
+.id-view #title{display:none}
+.id-view #close{background:#fff5fb;color:#923467;border-color:#903563;font-size:22px;line-height:1.15;padding:2px 8px}
+.id-view #inside{padding:0 0 8px}
+.student-id{container-type:inline-size;width:100%;padding-top:1px}
+.id-card{position:relative;margin:7cqw 8% 0 4%;aspect-ratio:1.63;text-align:left;color:#61204c;background:linear-gradient(132deg,#ffe6ed 2%,#ffcee3 45%,#ffbedb);border:.55cqw solid #db427f;border-radius:3cqw;box-shadow:inset 0 0 0 .5cqw #fff7f9,0 .8cqw #9f2d63,0 1.3cqw #63305875;line-height:1.35}
+.id-card:before{position:absolute;content:'';inset:0;border-radius:inherit;background:radial-gradient(#fff7 1px,transparent 1.2px) 0 0/1.5cqw 1.5cqw;mask-image:linear-gradient(90deg,transparent 28%,black)}
+.id-heading,.id-foot{position:absolute;display:flex;align-items:center}
+.id-heading{left:5%;top:4%;width:67%;gap:3cqw;border-bottom:.35cqw solid #e06399;padding-bottom:1cqw;font-size:3cqw;color:#a91d5a}
+.id-heading span{font-size:2.1cqw;border-radius:.6cqw;color:white;background:#c42f70;padding:.35cqw 1.2cqw}
+.id-face{width:28%;position:absolute;left:6%;top:22%;aspect-ratio:1}
+.id-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 26%;border:.45cqw solid #cd467d;box-shadow:0 0 0 .6cqw #fff}
+.id-spark{position:absolute;top:-9%;left:-21%;width:50%;filter:drop-shadow(1px 2px 0 white)}
+.id-card dl,.id-card dd{margin:0}
+.id-core,.id-row{position:absolute;display:grid}
+.id-core{left:40%;width:32%;top:19%;height:52%;grid-template-rows:repeat(3,1fr)}
+.id-row{left:5%;width:67%;top:72%;height:16%;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.id-field{align-self:center;border-bottom:.24cqw solid #dd76a3;padding-bottom:.4cqw}
+.id-field dt{font-size:2cqw;font-weight:bold;color:#b22664}
+.id-field dt:after{content:' ✦';color:#419abc;text-shadow:1px 1px white}
+.id-field dd{font-size:2.75cqw;white-space:nowrap}
+.id-core .id-field:first-child dd{font-size:3.3cqw;font-weight:bold;letter-spacing:.35cqw}
+.id-foot{bottom:3%;left:5%;gap:2cqw;font-size:1.65cqw;letter-spacing:.18cqw;color:#903262}
+.id-foot i{width:17cqw;height:2.3cqw;background:repeating-linear-gradient(90deg,#873254 0 .45cqw,transparent .45cqw .8cqw,#873254 .8cqw 1cqw,transparent 1cqw 1.5cqw,#873254 1.5cqw 2.4cqw,transparent 2.4cqw 2.6cqw)}
+.id-doll{position:absolute;height:125%;aspect-ratio:1;left:88%;bottom:-11%;transform:translateX(-50%);pointer-events:none}
+.id-doll img{width:100%;display:block;image-rendering:pixelated}
+.id-hearts{position:absolute;bottom:-1%;right:21%;color:#ff498c;font-size:6cqw;text-shadow:.3cqw .3cqw #ac255f,-.3cqw -.3cqw white;transform:rotate(-9deg)}
+.id-hearts small{font-size:3.3cqw;position:absolute;left:88%;bottom:66%;color:#fc8fce}
+.id-note{background:#fff9fc;color:#513658;width:89%;margin:6cqw auto 12px;border:2px solid #df7aa5;box-shadow:0 3px #9a4475;border-radius:9px;padding:14px 20px;position:relative}
+.id-note strong{color:#aa235f;font-size:17px}.id-note p{margin:8px 0 0;font-size:16px}
+.id-view .option{background:#ffd2e6;border-color:#983960}
+@media(max-width:500px){.id-note{padding:11px 12px}.id-note strong,.id-note p{font-size:14px}.id-field dt{font-size:2.55cqw}.id-field dd{font-size:3.1cqw}.id-heading span{font-size:2.6cqw}.id-foot{font-size:1.85cqw}}
