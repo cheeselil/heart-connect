@@ -99,3 +99,51 @@ dialog.id-view{width:min(720px,96vw);max-width:none;border:0;background:none;box
 .id-note strong{color:#aa235f;font-size:17px}.id-note p{margin:8px 0 0;font-size:16px}
 .id-view .option{background:#ffd2e6;border-color:#983960}
 @media(max-width:500px){.id-note{padding:11px 12px}.id-note strong,.id-note p{font-size:14px}.id-field dt{font-size:2.55cqw}.id-field dd{font-size:3.1cqw}.id-heading span{font-size:2.6cqw}.id-foot{font-size:1.85cqw}}
+
+/* CHARACTER 목록 전용 학생증 */
+.roster{--band:#ffbad7;--tint:#fff0f6;--rule:#d682aa;--rim:#a85584;--ink:#793562}
+.classmates{--band:#d7c8ff;--tint:#f3efff;--rule:#ae99db;--rim:#8061b3;--ink:#533d87}
+.roster h3{margin:20px 0 10px}
+.students{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.classmates .students{grid-template-columns:repeat(5,minmax(0,1fr))}
+.student-tile{position:relative;isolation:isolate;container-type:inline-size;background:var(--rim);color:var(--ink);aspect-ratio:1.94;filter:drop-shadow(3px 4px 0 #74539338);transition:transform .15s}
+.student-tile,.student-tile:before,.tile-band{--cut:4px;clip-path:polygon(0 calc(2 * var(--cut)),var(--cut) calc(2 * var(--cut)),var(--cut) var(--cut),calc(2 * var(--cut)) var(--cut),calc(2 * var(--cut)) 0,calc(100% - 2 * var(--cut)) 0,calc(100% - 2 * var(--cut)) var(--cut),calc(100% - var(--cut)) var(--cut),calc(100% - var(--cut)) calc(2 * var(--cut)),100% calc(2 * var(--cut)),100% calc(100% - 2 * var(--cut)),calc(100% - var(--cut)) calc(100% - 2 * var(--cut)),calc(100% - var(--cut)) calc(100% - var(--cut)),calc(100% - 2 * var(--cut)) calc(100% - var(--cut)),calc(100% - 2 * var(--cut)) 100%,calc(2 * var(--cut)) 100%,calc(2 * var(--cut)) calc(100% - var(--cut)),var(--cut) calc(100% - var(--cut)),var(--cut) calc(100% - 2 * var(--cut)),0 calc(100% - 2 * var(--cut)))}
+.student-tile:before{content:'';position:absolute;inset:2px;background:radial-gradient(#fff 1px,transparent 1px) 0 0/8px 8px,linear-gradient(110deg,white,var(--tint) 55%);box-shadow:inset 0 -4px var(--band)}
+.tile-band{position:absolute;inset:2px 2px auto;display:flex;justify-content:space-between;align-items:center;height:clamp(24px,8.5cqw,30px);font-size:13px;font-weight:bold;padding:0 10px;background:var(--band);box-shadow:inset 0 2px #ffffff9e;border-bottom:1px solid var(--rule);clip-path:polygon(0 6px,4px 6px,4px 3px,7px 3px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 3px,calc(100% - 4px) 3px,calc(100% - 4px) 6px,100% 6px,100% 100%,0 100%)}
+.tile-band i{width:38px;height:11px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 10px,transparent 10px 11px)}
+.tile-face{position:absolute;left:5%;top:58%;transform:translateY(-50%);width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--rim);box-shadow:0 0 0 3px white}
+.tile-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 27%;border-radius:50%}
+.tile-face:after{content:'✦';color:#ffce4c;position:absolute;left:-6%;top:-10%;font-size:22px;text-shadow:1px 1px #cf7a40,-1px -1px white}
+.tile-text{position:absolute;top:58%;left:42%;width:28%;transform:translateY(-50%);display:grid;text-align:left;line-height:1.5}
+.tile-text b{font-size:clamp(16px,6.3cqw,23px);letter-spacing:.08em}
+.tile-text small{border-top:1px dashed var(--rule);margin-top:5px;padding-top:5px;font-size:clamp(13px,4.5cqw,16px);white-space:nowrap}
+.tile-sprite{position:absolute;width:39%;right:-4%;bottom:2%;transition:translate .15s}
+.classmates .student-tile{aspect-ratio:.78}
+.classmates .tile-face{width:58%;left:14%;top:40%}
+.classmates .tile-sprite{width:62%;right:-9%;bottom:31%}
+.classmates .tile-text{top:81%;left:10%;width:80%;text-align:center}
+.classmates .tile-text b{font-size:clamp(16px,10cqw,21px)}
+.classmates .tile-text small{font-size:14px;margin-top:2px;padding-top:2px}
+.student-tile:is(:hover,:focus-visible){transform:translateY(-4px);background:#e43385;color:#ab2366;--band:#ffb8d6}
+.student-tile:is(:hover,:focus-visible) .tile-sprite{translate:0 -4px}
+@media(max-width:930px){
+ .students,.classmates .students{gap:12px}
+ .leads .student-tile{aspect-ratio:1.68}
+ .classmates .student-tile{aspect-ratio:.69}
+}
+@media(max-width:760px){
+ .leads .students{grid-template-columns:1fr}
+ .leads .student-tile{aspect-ratio:auto;height:148px;width:100%}
+ .leads .tile-face{width:96px;left:7%}
+ .leads .tile-text{left:calc(7% + 112px);width:32%}
+ .leads .tile-sprite{width:122px;right:0}
+ .classmates .students{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:555px){
+ .classmates .students{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .leads .student-tile{height:136px}
+ .leads .tile-face{width:27%;max-width:92px;left:5%}
+ .leads .tile-text{left:37%}
+ .leads .tile-sprite{width:37%;max-width:106px;right:-2%}
+}
+@media(max-width:370px){.students,.classmates .students{gap:8px}.classmates .student-tile{aspect-ratio:.61}.classmates .tile-face{top:39%}.tile-band{font-size:12px;padding:0 7px}.tile-band i{width:26px}}

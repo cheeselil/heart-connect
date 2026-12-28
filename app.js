@@ -69,6 +69,20 @@ function closePop(){dlg.close();if(pending){pending=false;secret=true;popup('HEA
 dlg.oncancel=e=>{e.preventDefault();closePop()};
 const photo=i=>'<button class="print" data-id="'+i+'"><img src="assets/c'+i+'.webp" alt="">'+people[i][0]+'</button>';
 const photos=ids=>ids.map(photo).join('');
+function miniID(i){
+  const [name,grade]=people[i];
+  return `<button class="student-tile" data-id="${i}" aria-label="${name}">
+    <span class="tile-band" aria-hidden="true"><span>♥ 천화고</span><i></i></span>
+    <span class="tile-face"><img src="assets/c${i}.webp" alt=""></span>
+    <span class="tile-text"><b>${name}</b><small>${grade}</small></span>
+    <img class="tile-sprite" src="assets/sd${i}.webp" alt="">
+  </button>`;
+}
+function studentList(){
+  return [[0,1,2],[3,4,5,6,7]].map((ids,n)=>
+    `<section class="roster ${n?'classmates':'leads'}"><h3>${n?'NPC　·　천화고 학생들':'MAIN　·　공략 대상'}</h3>
+    <div class="students">${ids.map(miniID).join('')}</div></section>`).join('');
+}
 const types=['ISTP','ESTP','ESTJ','ENTP','ISFP','ENTP','ESFP','ENFJ'];
 function studentCard(i){
   const [name,grade,h,date,club,line,desc]=people[i];
@@ -100,7 +114,7 @@ const launch=()=>PLAY_URL?'<a href="'+PLAY_URL+'" class="cta">▶ GAME START</a>
 function home(){return desktop('<section class="hero"><div class="intro"><img class="logo" src="assets/logo.webp" alt="하트 커넥트.exe"><h1>올봄, 당신의 첫사랑이 시작됩니다.</h1>'+launch()+'</div><div class="photos"><div id="trio">'+photos([1,0,2])+'</div><span class="star s1">✦</span><span class="star s2">♥</span></div></section>','<div class="news"><div><h2>NEWS</h2><a href="#prologue"><small>03.05</small> 프롤로그 웹툰 공개!　›</a><a href="#character"><small>03.04</small> 천화고 학생 명부 업데이트　›</a><a href="#school"><small>03.02</small> 신입생을 위한 교내 지도와 학사일정　›</a></div><a class="banner" href="#special">'+lineup()+'<b>♡ 오늘의 짝꿍 뽑기　▶</b></a></div>')}
 const rules=[['/일정','앞으로의 학교 일정 확인'],['/단톡','단체 채팅방 엿보기'],['/교내평판','학교에 퍼진 내 소문 확인'],['/폰','휴대폰 확인'],['/인스타','친구들의 SNS 구경하기'],['/천대숲','천화고 익명 게시판 열기'],['/요약','지금까지의 이야기 정리'],['/점검','진행 상황 점검'],['/사건','새로운 사건을 일으켜 이야기 진행'],['/시스템끄기','LOAD에서 게임 시스템을 끄고 일반 학원물로 전환']];
 const pages={
-character:()=>'<h3>MAIN　·　공략 대상</h3><div class="grid three">'+photos([0,1,2])+'</div><h3>NPC　·　천화고 학생들</h3><div class="grid">'+photos([3,4,5,6,7])+'</div>',
+character:studentList,
 school:()=>'<div class="spread">'+['Campus_Map','Academic_Calendar'].map((v,i)=>'<button class="box" data-school="'+v+'"><b>'+['교내 지도','학사일정'][i]+'　＋</b><img src="assets/Cheonhwa_'+v+'.webp" alt=""></button>').join('')+'</div>',
 system:()=>'<div class="box"><b>＞ ＧＡＭＥ ＳＴＡＲＴ</b><p>천화고 2학년 인반, 부반장 후보 추천부터 시작합니다. LOVE.exe에 등록된 세 사람을 만나 보세요. 마음에 드는 사람이 목록에 없다면…… 직접 말을 걸어 보면 어떨까요?</p><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. /시스템끄기를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div><div class="box"><b>크랙 채팅창에서 사용하는 단축어</b>'+rules.map(([c,d])=>'<div class="item"><b>'+c+'</b>'+d+'</div>').join('')+'</div>',
 special:()=>'<div class="box" style="text-align:center"><h3>오늘의 짝꿍은 누구일까요?</h3>'+lineup()+'<p>딱 한 자리 남은 창가 맨 뒷자리. 그 옆에는……</p><button class="cta" data-draw>♥ 자리 뽑기</button></div>'
