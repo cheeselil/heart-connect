@@ -1,1 +1,19 @@
-# heart-connect
+# 하트 커넥트.exe
+
+압축을 풀고 index.html을 열면 바로 실행됩니다. GitHub Pages에는 index.html이 루트에 오도록 폴더 내용 전체를 올려 주세요.
+
+## 이미지 교체
+assets 폴더에서 아래 순서대로 같은 파일명과 형식으로 덮어쓰세요.
+
+- c0.webp ~ c7.webp (600 × 748) 신재원, 차이현, 권정혁, 류시완, 강태산, 천유건, 장바름, 한유일
+- g0.webp ~ g5.webp 정문, 교실, 운동장, 도서관, 방송실, 매점
+- logo.webp 학교와 타이틀 가로형 로고 (1120 × 478)
+- pixel.webp 상하 2줄에 각 4명씩 배치한 픽셀 캐릭터 (960 × 480)
+- Cheonhwa_Campus_Map.webp 교내 지도
+- Cheonhwa_Academic_Calendar.webp 학사일정
+
+## 편집
+- app.js 상단 PLAY_URL에 크랙 공개 주소를 넣으면 홈 버튼이 GAME START로 바뀝니다. 웹툰은 STORY에 남습니다.
+- people에 인물 정보와 임시 소개 대사가 있습니다. 표시 순서는 이미지 번호와 같습니다.
+- prologue.html은 이미지가 내장된 웹툰입니다.
+- style.css에서 색과 배치를 조절할 수 있습니다. 별도 서버나 빌드 도구는 필요 없습니다.
