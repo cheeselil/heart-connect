@@ -1,0 +1,91 @@
+.paper:has(.campus-page){padding:19px 2% 2.5%}
+.paper:has(.campus-page)>h2{float:left;margin:3px 18px 0 0}
+.school-tools,.school-index{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:40px;margin-bottom:12px}
+.school-tools>span,.school-tools>h2{margin:0 auto 0 0}
+.school-tools>span{font-size:15px}
+.school-tools button,.school-index a,.school-index select,.room-tabs button{
+  background:#fffafd;border:2px solid #8363a8;box-shadow:2px 2px #d9c2ed,inset 0 -3px #f0e4ff;
+  border-radius:4px;color:var(--ink);font: bold 14px/1.4 Galmuri9,sans-serif;padding:6px 11px
+}
+.school-tools button:hover,.school-tools button[aria-pressed=true],.school-index a:hover,.room-tabs button:hover,.room-tabs button[aria-pressed=true]{
+  color:#862352;background:#ffd5e8;border-color:#ae477f;box-shadow:2px 2px #efafd0,inset 0 -3px #ffb5d5
+}
+.campus-frame{clear:both;background:#242149;border-radius:4px;overflow:hidden;box-shadow:3px 4px #cbb3db}
+.campus-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#de99c5 #2b234b;scrollbar-width:thin}
+.map-stage{position:relative;width:100%;aspect-ratio:1120/806;overflow:hidden}
+.map-stage>img,#year img,.place-image img{display:block;width:100%;height:auto}
+.campus-scroll.is-wide>:first-child{display:block;width:max(840px,150%)}
+#year.is-wide>a{width:max(740px,150%)}
+.map-target{display:block;position:absolute;border-radius:5px;z-index:1}
+.map-target:is(:hover,:focus-visible,:active){outline:3px solid #fff4bc;outline-offset:-3px;box-shadow:0 0 0 3px #dd4081,inset 0 0 22px #ff85b5c2;background:#ffcbdd1a;z-index:2}
+.map-target:is(:hover,:focus-visible,:active)::after{content:'♥';position:absolute;top:-25px;left:50%;transform:translateX(-50%);color:#ff4b97;font:bold 28px/1 Galmuri9,sans-serif;-webkit-text-stroke:1px #6c2850;filter:drop-shadow(0 2px white) drop-shadow(0 -2px white)}
+.floor-guide{color:#28224a;background:#fff9e9;display:grid;grid-template-columns:repeat(3,1fr);margin:0 1.5% 1.45%;padding:1.2% 1.6% 1%;border-radius:6px;line-height:1.5;font-size:clamp(13px,1.49vw,18px)}
+.floor-guide section{padding:0 4%;border-left:2px dashed #d5bca7}
+.floor-guide section:first-child{padding-left:0;border:0}
+.floor-guide section:nth-child(3){padding-right:0}
+.floor-guide h3{margin:0 0 5px;padding-bottom:6px;border-bottom:2px solid #decfae;font-size:1.24em}
+.floor-guide h3 button::before{content:'♥';color:#f76498;padding-right:8px}
+.floor-guide section:nth-child(2) h3 button::before{color:#38b8c2}
+.floor-guide section:nth-child(3) h3 button::before{color:#927de2}
+.floor-guide small{font-size:.72em;margin-left:.5em}
+.floor-guide section>div,.floor-guide section>button{display:block;text-align:left;width:100%;padding:2px 0}
+.floor-guide section b{display:inline-block;width:2.4em;font-size:.9em;line-height:1.35;text-align:center;vertical-align:1px;color:white;background:#29264e;margin-right:4px}
+.floor-guide .my-floor,.floor-guide strong{color:#b12456;font-weight:bold}
+.floor-guide .my-floor b{background:#bd315d}
+.floor-guide button:hover{background:#ffdfdf;color:#a7185a}
+.floor-path{grid-column:1/-1;text-align:center;margin-top:9px;padding:4px;background:#f5e9d5;font-size:.94em}
+.floor-path strong{padding:0 8px;background:#ffd6db}
+.school-index{margin:14px 0 28px;justify-content:space-between}
+.school-index label{font-size:14px;font-weight:bold}
+.school-index select{margin-left:6px;max-width:70vw;cursor:pointer}
+#term{scroll-margin-top:10px;border-top:2px dashed #c9abd9;padding-top:19px}
+#year{background:white;box-shadow:0 0 0 2px #453c6a,4px 5px #cbb3db}
+#year a{display:block;cursor:zoom-in}
+dialog.large:has(.school-place){width:min(940px,95vw);max-width:none;overscroll-behavior:contain}
+dialog:has(.school-place) #inside{padding:16px 18px 12px;background:radial-gradient(#e5d9fe 1px,transparent 1px) 0 0/10px 10px,#fff8fd}
+.room-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.room-tabs button{min-width:88px}
+.place-image{background:#23214c;overflow:hidden;aspect-ratio:5/2;border-radius:4px}
+.zone-crop{width:100%;height:100%;background-repeat:no-repeat}
+.place-details{background:#fff;border:2px solid #a586c4;border-radius:4px;box-shadow:2px 3px #d8c9ec;text-align:left;margin:12px 0 8px;padding:12px 20px}
+.place-details h3{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;margin:0;font-size:21px;color:#a33065}
+.place-details h3 small{font-size:14px;color:#695386}
+.place-details p{margin:5px 0 12px;line-height:1.65}
+.place-details p:last-child{margin-bottom:0}
+.regulars{display:flex;flex-wrap:wrap;align-items:center;border-top:2px dotted #ebcae3;gap:8px 16px;padding-top:10px;font-size:15px}
+.regulars b{color:#ac306a;font-size:14px}
+.regulars span{display:inline-flex;align-items:center;font-weight:bold}
+.regulars img{width:65px;margin:-2px -6px -2px -8px;image-rendering:pixelated}
+@media(max-width:950px){
+  .school-tools>span{font-size:13px}
+  .floor-guide section{padding:0 3%}
+  .floor-guide{font-size:1.48vw}
+}
+@media(max-width:760px){
+  .paper:has(.campus-page){padding:12px 6px 14px}
+  .paper:has(.campus-page)>h2{margin:3px 5px 0 2px;font-size:18px}
+  .school-tools{min-height:32px;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .school-tools>span{order:3;width:100%;text-align:right;font-size:12px}
+  .school-tools button,.school-index a,.school-index select,.room-tabs button{font-size:12px;padding:6px;min-width:0}
+  .school-tools>h2{font-size:17px}
+  .school-index label{font-size:0}
+  .school-index select{margin:0;max-width:50vw}
+  .school-index{margin:10px 0 20px}
+  .floor-guide{font-size:14px;grid-template-columns:1fr;padding:6px 11px 9px;margin:0 1.4% 1.6%}
+  .floor-guide section,.floor-guide section:first-child{border:none;padding:4px 0}
+  .floor-guide section>div,.floor-guide section>button{padding:3px 0}
+  .floor-guide h3{padding:1px 0 4px;margin-bottom:2px}
+  .floor-path{font-size:12px;margin:5px 0 0;line-height:1.85;text-wrap:balance}
+  .campus-scroll.is-wide>:first-child{width:max(810px,145%)}
+  .room-tabs{gap:6px;margin-bottom:10px}
+  .place-details{padding:10px;margin-top:8px}
+  .place-details h3{font-size:18px;gap:2px 11px}
+  .place-details h3 small{font-size:12px}
+  .place-details p{font-size:14px}
+  .regulars{font-size:13px;gap:6px 10px}
+  .regulars b{width:100%;font-size:13px}
+  .regulars img{width:48px}
+  dialog:has(.school-place) #inside{padding:10px 7px 6px}
+  .map-target:is(:hover,:focus-visible,:active){outline-width:2px;outline-offset:-2px;box-shadow:0 0 0 1px #dd4081}
+}
+@media(max-width:370px){.school-tools button{font-size:11px;padding:5px 3px}.floor-guide{font-size:13px}}

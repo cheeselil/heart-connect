@@ -126,7 +126,7 @@ function home(){return desktop('<section class="hero"><div class="intro"><img cl
 const rules=[['/일정','앞으로의 학교 일정 확인'],['/단톡','단체 채팅방 엿보기'],['/교내평판','학교에 퍼진 내 소문 확인'],['/폰','휴대폰 확인'],['/인스타','친구들의 SNS 구경하기'],['/천대숲','천화고 익명 게시판 열기'],['/요약','지금까지의 이야기 정리'],['/점검','진행 상황 점검'],['/사건','새로운 사건을 일으켜 이야기 진행'],['/시스템끄기','LOAD에서 게임 시스템을 끄고 일반 학원물로 전환']];
 const pages={
 character:studentList,
-school:()=>'<div class="spread">'+['Campus_Map','Academic_Calendar'].map((v,i)=>'<button class="box" data-school="'+v+'"><b>'+['교내 지도','학사일정'][i]+'　＋</b><img src="assets/Cheonhwa_'+v+'.webp" alt=""></button>').join('')+'</div>',
+school:school.markup,
 system:()=>'<div class="box"><b>＞ ＧＡＭＥ ＳＴＡＲＴ</b><p>천화고 2학년 인반, 부반장 후보 추천부터 시작합니다. LOVE.exe에 등록된 세 사람을 만나 보세요. 마음에 드는 사람이 목록에 없다면…… 직접 말을 걸어 보면 어떨까요?</p><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. /시스템끄기를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div><div class="box"><b>크랙 채팅창에서 사용하는 단축어</b>'+rules.map(([c,d])=>'<div class="item"><b>'+c+'</b>'+d+'</div>').join('')+'</div>',
 special:()=>'<div class="box" style="text-align:center"><h3>오늘의 짝꿍은 누구일까요?</h3>'+lineup()+'<p>딱 한 자리 남은 창가 맨 뒷자리. 그 옆에는……</p><button class="cta" data-draw>♥ 자리 뽑기</button></div>'
 };
@@ -140,6 +140,6 @@ document.addEventListener('click',e=>{let el=e.target.closest('button,a');if(!el
 if(el.id==='close'||'back'in d)closePop();
 if('id'in d)person(+d.id);
 if('yes'in d)person(+d.yes,true);
-if(d.school)popup('SCHOOL','<a href="assets/Cheonhwa_'+d.school+'.webp" target="_blank">원본 크게 보기 ↗<img class="wide" src="assets/Cheonhwa_'+d.school+'.webp" alt="학교 안내"></a>',true);
+if(d.place||d.scene!==undefined||d.zoom||d.jump)school.handle(el);
 if('draw'in d){let i;do i=Math.floor(Math.random()*8);while(i===last);last=i;popup('SPECIAL','<img style="width:44%" src="assets/sd'+i+'.webp" alt=""><h2>'+people[i][0]+'</h2><p>“'+people[i][5]+'”</p><button class="option" data-draw>다시 뽑기</button>')}})
 bindDesk();window.onhashchange=render;render();
