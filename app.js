@@ -10,8 +10,7 @@ const people=[
 ['장바름','1학년 예반','184 cm','05.10','육상부','선배! 저 방금 선배 보려고 뛰어온 거 맞아요!','단거리 유망주. 좋아하는 사람이 생기면 결승선까지 직진한다. 출발 신호를 누가 줬는지는 아무도 모른다.'],
 ['한유일','2학년 인반','181 cm','07.17','사진부','야, 나랑 이렇게 친한데 증명사진 한 장은 줘야지.','복도 한 번 지나가는 데 쉬는 시간을 다 쓰는 마당발. 네 옆자리로 돌아올 때면 꼭 재미있는 얘기를 하나씩 물고 온다.']
 ];
-const menus=['HOME','STORY','CHARACTER','SCHOOL','SYSTEM','GALLERY','SPECIAL'];
-const spots=['정문','교실','운동장','도서관','방송실','매점'];
+const menus=['HOME','CHARACTER','SCHOOL','SYSTEM','SPECIAL'];
 const $=s=>document.querySelector(s), dlg=$('dialog'), page=$('#page');
 let audio, sound=false, seen=new Set(), secret=false, pending=false, timer;
 function beep(freq=660){if(!sound||!audio)return;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='square';g.gain.setValueAtTime(.025,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}
@@ -76,14 +75,12 @@ if(i>2){seen.add(i);if(seen.size===5&&!secret)pending=true}
 let [name,grade,h,date,club,line,desc]=people[i];
 popup((i<3?'MAIN':'NPC')+' / '+name,'<div class="spread"><img src="assets/c'+i+'.webp" alt="'+name+'"><div><h2>'+name+'</h2>'+grade+'<br>'+h+' · '+date+'<br>'+club+'</div></div><h3>“'+line+'”</h3><p>'+desc+'</p><button class="option" data-back>확인</button>')}
 const launch=()=>PLAY_URL?'<a href="'+PLAY_URL+'" class="cta">▶ GAME START</a>':'<a href="#prologue" class="cta">▶ PROLOGUE</a>';
-function home(){return desktop('<section class="hero"><div class="intro"><img class="logo" src="assets/logo.webp" alt="하트 커넥트.exe"><h1>올봄, 당신의 첫사랑이 시작됩니다.</h1>'+launch()+'</div><div class="photos"><div id="trio">'+photos([1,0,2])+'</div><span class="star s1">✦</span><span class="star s2">♥</span></div></section>','<div class="news"><div><h2>NEWS</h2><a href="#story"><small>03.05</small> 프롤로그 웹툰 공개!　›</a><a href="#character"><small>03.04</small> 천화고 학생 명부 업데이트　›</a><a href="#school"><small>03.02</small> 신입생을 위한 교내 지도와 학사일정　›</a></div><a class="banner" href="#special">'+lineup()+'<b>♡ 오늘의 짝꿍 뽑기　▶</b></a></div>')}
+function home(){return desktop('<section class="hero"><div class="intro"><img class="logo" src="assets/logo.webp" alt="하트 커넥트.exe"><h1>올봄, 당신의 첫사랑이 시작됩니다.</h1>'+launch()+'</div><div class="photos"><div id="trio">'+photos([1,0,2])+'</div><span class="star s1">✦</span><span class="star s2">♥</span></div></section>','<div class="news"><div><h2>NEWS</h2><a href="#prologue"><small>03.05</small> 프롤로그 웹툰 공개!　›</a><a href="#character"><small>03.04</small> 천화고 학생 명부 업데이트　›</a><a href="#school"><small>03.02</small> 신입생을 위한 교내 지도와 학사일정　›</a></div><a class="banner" href="#special">'+lineup()+'<b>♡ 오늘의 짝꿍 뽑기　▶</b></a></div>')}
 const rules=[['/일정','앞으로의 학교 일정 확인'],['/단톡','단체 채팅방 엿보기'],['/교내평판','학교에 퍼진 내 소문 확인'],['/폰','휴대폰 확인'],['/인스타','친구들의 SNS 구경하기'],['/천대숲','천화고 익명 게시판 열기'],['/요약','지금까지의 이야기 정리'],['/점검','진행 상황 점검'],['/사건','새로운 사건을 일으켜 이야기 진행'],['/시스템끄기','LOAD에서 게임 시스템을 끄고 일반 학원물로 전환']];
 const pages={
-story:()=>'<div class="spread"><img src="assets/g1.webp" alt="천화고 교실"><div><b>03.05　FRI　09:12 AM</b><h3>“피자는요?”<br>“그건 공약에 없었는데.”</h3><p>짝짝짝짝짝―! 박수 소리에 눈을 뜨니, 방금까지 모니터 너머로 보던 그 교실이다.</p><p>칠판 앞엔 공략 대상 1번 신재원.<br>눈앞엔 친절한 연애 가이드.<br>그리고 옆자리엔……</p><p><b>잠깐. 쟤는 왜 공략이 안 되는데?</b></p><a class="cta" href="#prologue">▶ 프롤로그 웹툰 읽기</a></div></div>',
 character:()=>'<h3>MAIN　·　공략 대상</h3><div class="grid three">'+photos([0,1,2])+'</div><h3>NPC　·　천화고 학생들</h3><div class="grid">'+photos([3,4,5,6,7])+'</div>',
 school:()=>'<div class="spread">'+['Campus_Map','Academic_Calendar'].map((v,i)=>'<button class="box" data-school="'+v+'"><b>'+['교내 지도','학사일정'][i]+'　＋</b><img src="assets/Cheonhwa_'+v+'.webp" alt=""></button>').join('')+'</div>',
 system:()=>'<div class="box"><b>＞ ＧＡＭＥ ＳＴＡＲＴ</b><p>천화고 2학년 인반, 부반장 후보 추천부터 시작합니다. LOVE.exe에 등록된 세 사람을 만나 보세요. 마음에 드는 사람이 목록에 없다면…… 직접 말을 걸어 보면 어떨까요?</p><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. /시스템끄기를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div><div class="box"><b>크랙 채팅창에서 사용하는 단축어</b>'+rules.map(([c,d])=>'<div class="item"><b>'+c+'</b>'+d+'</div>').join('')+'</div>',
-gallery:()=>'<div class="grid three">'+spots.map((n,i)=>'<button class="box" data-gallery="'+i+'"><img class="wide" src="assets/g'+i+'.webp" alt="">'+n+'　＋</button>').join('')+'</div>',
 special:()=>'<div class="box" style="text-align:center"><h3>오늘의 짝꿍은 누구일까요?</h3>'+lineup()+'<p>딱 한 자리 남은 창가 맨 뒷자리. 그 옆에는……</p><button class="cta" data-draw>♥ 자리 뽑기</button></div>'
 };
 function render(){clearTimeout(timer);dlg.close();let name=location.hash.slice(1).toUpperCase();if(name!=='PROLOGUE'&&!menus.includes(name))name='HOME';
@@ -97,6 +94,5 @@ if(el.id==='close'||'back'in d)closePop();
 if('id'in d)person(+d.id);
 if('yes'in d)person(+d.yes,true);
 if(d.school)popup('SCHOOL','<a href="assets/Cheonhwa_'+d.school+'.webp" target="_blank">원본 크게 보기 ↗<img class="wide" src="assets/Cheonhwa_'+d.school+'.webp" alt="학교 안내"></a>',true);
-if('gallery'in d){let i=+d.gallery;popup(spots[i],'<img class="wide" src="assets/g'+i+'.webp" alt="'+spots[i]+'"><button class="option" data-gallery="'+(i+5)%6+'">◀ 이전</button><button class="option" data-gallery="'+(i+1)%6+'">다음 ▶</button>',true)}
 if('draw'in d){let i;do i=Math.floor(Math.random()*8);while(i===last);last=i;popup('SPECIAL','<img style="width:44%" src="assets/sd'+i+'.webp" alt=""><h2>'+people[i][0]+'</h2><p>“'+people[i][5]+'”</p><button class="option" data-draw>다시 뽑기</button>')}})
 bindDesk();window.onhashchange=render;render();

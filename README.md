@@ -15,7 +15,7 @@ assets 폴더에서 아래 순서대로 같은 파일명과 형식으로 덮어�
 - Cheonhwa_Academic_Calendar.webp 학사일정
 
 ## 편집
-- app.js 상단 PLAY_URL에 크랙 공개 주소를 넣으면 홈 버튼이 GAME START로 바뀝니다. 웹툰은 STORY에 남습니다.
+- app.js 상단 PLAY_URL에 크랙 공개 주소를 넣으면 홈 버튼이 GAME START로 바뀝니다. 웹툰은 홈의 NEWS에서 열 수 있습니다.
 - people에 인물 정보와 임시 소개 대사가 있습니다. 표시 순서는 이미지 번호와 같습니다.
 - prologue.html은 이미지가 내장된 웹툰입니다.
 - style.css에서 색과 배치를 조절할 수 있습니다. 별도 서버나 빌드 도구는 필요 없습니다.
