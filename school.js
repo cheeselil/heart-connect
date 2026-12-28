@@ -2,7 +2,12 @@
 const school = (() => {
   const map = 'assets/Cheonhwa_Campus_Map.webp';
   const calendar = 'assets/Cheonhwa_Academic_Calendar.webp';
-  const art = '정문 교실 운동장 도서관 방송실 매점 강당 공원 교무실 급식실 동아리실 번화가 보건실 복도 산책길 소극장 암실 옥상 온실 체육관 태권도장 학생회실 후문'.split(' ');
+  const art = [
+    '정문', '교실', '운동장', '도서관', '방송실', '매점', '강당', '공원', '교무실', '급식실', '동아리실', '번화가',
+    '보건실', '복도', '산책길', '소극장', '암실', '옥상', '온실', '체육관', '태권도장', '학생회실', '후문',
+    '과학실', '예술실', '마술부', '체스부', '공방', '연습실', '관람석', '중앙광장',
+    '동쪽 체육시설', '3F 구름다리', '1F 회랑'
+  ];
   const room = (label, where, note, who=[], group='자주 출몰') => ({label,where,note,who,group});
   const places = {
     main:['천화관','본관',[
@@ -117,12 +122,7 @@ const school = (() => {
   function detail(id,n){
     const [,,rooms]=places[id], {label,where,note,who,group}=rooms[n];
     const pic=art.indexOf(label.endsWith('교실')?'교실':label);
-    const [,x,y,w,h]=zones.find(([zone,,,,,sub=0])=>id===zone&&n===sub)||zones.find(z=>z[0]===id);
-    const cx=(x+w/2)/1120,cy=(y+h/2)/1058.4;
-    const zoom=Math.min(5,Math.max(2.1,390/h));
-    const crop=(pos,scale)=>Math.max(0,Math.min(100,(pos*scale-.5)/(scale-1)*100));
-    const photo=pic>=0?`<img src="assets/g${pic}.webp" alt="${label} 배경" width="1280" height="512">`:
-      `<div class="zone-crop" role="img" aria-label="${label} 위치" style="background-image:url(${map});background-size:${zoom*100}% auto;background-position:${crop(cx,zoom)}% ${crop(cy,zoom*2.3625)}%"></div>`;
+    const photo=`<img src="assets/g${pic}.webp" alt="${label} 배경" width="1280" height="512">`;
     const names=who.map(s=>typeof s==='number'?`<span><img src="assets/sd${s}.webp" alt="">${people[s][0]}</span>`:`<span>${s}</span>`).join('');
     const tabs=rooms.length>1?`<div class="room-tabs">${rooms.map((r,i)=>`<button data-scene="${i}" aria-pressed="${i===n}">${r.label}</button>`).join('')}</div>`:'';
     return `<article class="school-place" data-building="${id}">${tabs}
