@@ -19,19 +19,50 @@ const music=$('#bgm'), switcher=$('#sound');
 music.volume=.42;
 function setSound(on){
   sound=on;
+  switcher.title=on?'오전 9시 12분, 첫사랑 접속 중 · 끄기':'배경음악 켜기';
   switcher.textContent='♪ BGM '+(on?'ON':'OFF');
   switcher.setAttribute('aria-pressed',String(on));
 }
-switcher.onclick=async()=>{
-  if(sound){music.pause();setSound(false);return}
-  setSound(true);
-  try{
-    if(window.AudioContext){audio??=new AudioContext();audio.resume()}
-    await music.play();
-  }catch(error){
-    if(error.name!=='AbortError'){setSound(false);switcher.textContent='♪ 다시 재생'}
+const soundKey='heart-connect.bgm';
+function playMusic(){
+  if(!sound || !music.paused)return;
+  music.play().catch(error=>{
+    if(!sound || !music.paused || error.name==='AbortError')return;
+    if(error.name==='NotAllowedError'){
+      switcher.textContent='♪ BGM 대기';
+      switcher.title='화면을 눌러 재생 · 이 버튼을 눌러 끄기';
+    }else{
+      setSound(false);
+      switcher.textContent='♪ 다시 재생';
+    }
+  });
+}
+function activateSound(e){
+  if(!sound || switcher.contains(e.target))return;
+  playMusic();
+  if(window.AudioContext){
+    audio??=new AudioContext();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
   }
+}
+music.onplaying=()=>{
+  if(sound)setSound(true);
+  else music.pause();
 };
+switcher.onclick=()=>{
+  setSound(!sound);
+  try{localStorage.setItem(soundKey,sound?'on':'off')}catch{}
+  if(sound)playMusic();
+  else music.pause();
+};
+document.addEventListener('click',activateSound,true);
+document.addEventListener('keydown',e=>{
+  if(!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey)activateSound(e);
+},true);
+let defaultSound=true;
+try{defaultSound=localStorage.getItem(soundKey)!=='off'}catch{}
+setSound(defaultSound);
+playMusic();
 const sd=i=>'<img src="assets/sd'+i+'.webp" alt="'+people[i][0]+'">';
 const lineup=()=>'<span class="pixels">'+people.map((_,i)=>sd(i)).join('')+'</span>';
 function popup(title,html,large=false){$('#title').textContent=title;$('#inside').innerHTML=html;dlg.classList.toggle('large',large);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#close').focus();beep(880)}
