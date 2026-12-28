@@ -42,7 +42,7 @@ function syncTrack(){
 function startDesk(){
   occupants();showStudent(hostId);syncTrack();
   $('#seek').oninput=e=>{if(music.duration)music.currentTime=music.duration*e.target.value/1000};
-  $('#musicKey').onclick=()=>{if(sound&&music.paused)playMusic();else switcher.click()};
+  $('#musicKey').onclick=toggleMusic;
 }
 function bindDesk(){
   for(const event of ['timeupdate','play','pause','loadedmetadata'])music.addEventListener(event,syncTrack);

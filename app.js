@@ -12,32 +12,33 @@ const people=[
 ];
 const menus=['HOME','CHARACTER','SCHOOL','SYSTEM','SPECIAL'];
 const $=s=>document.querySelector(s), dlg=$('dialog'), page=$('#page');
-let audio, sound=false, seen=new Set(), secret=false, pending=false, timer;
+let audio, sound=true, seen=new Set(), secret=false, pending=false, timer;
 function beep(freq=660){if(!sound||!audio)return;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='square';g.gain.setValueAtTime(.025,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.1)}
 const music=$('#bgm'), switcher=$('#sound');
+// A fresh visit always requests music. OFF lasts for this page's lifetime.
 music.volume=.42;
-function setSound(on){
-  sound=on;
-  switcher.title=on?'오전 9시 12분, 첫사랑 접속 중 · 끄기':'배경음악 켜기';
-  switcher.textContent='♪ BGM '+(on?'ON':'OFF');
-  switcher.setAttribute('aria-pressed',String(on));
+let requestId=0;
+function showSound(label,tip,playing=false){
+  switcher.textContent=label;
+  switcher.title=tip;
+  switcher.setAttribute('aria-pressed',String(playing));
+  switcher.setAttribute('aria-label',tip);
 }
-const soundKey='heart-connect.bgm';
+function waitForTap(){
+  showSound('▶ BGM 재생','화면을 누르면 배경음악이 재생돼요');
+}
 function playMusic(){
   if(!sound || !music.paused)return;
+  const id=++requestId;
+  if(music.error)music.load();
   music.play().catch(error=>{
-    if(!sound || !music.paused || error.name==='AbortError')return;
-    if(error.name==='NotAllowedError'){
-      switcher.textContent='♪ BGM 대기';
-      switcher.title='화면을 눌러 재생 · 이 버튼을 눌러 끄기';
-    }else{
-      setSound(false);
-      switcher.textContent='♪ 다시 재생';
-    }
+    if(id!==requestId || !sound || !music.paused)return;
+    if(error.name==='NotAllowedError'||error.name==='AbortError')waitForTap();
+    else showSound('♪ 다시 재생','배경음악 다시 재생');
   });
 }
 function activateSound(e){
-  if(!sound || switcher.contains(e.target)||e.target.closest?.("#musicKey"))return;
+  if(!sound || switcher.contains(e.target)||e.target.closest?.('#musicKey'))return;
   playMusic();
   if(window.AudioContext){
     audio??=new AudioContext();
@@ -45,22 +46,32 @@ function activateSound(e){
   }
 }
 music.onplaying=()=>{
-  if(sound)setSound(true);
-  else music.pause();
+  if(!sound){music.pause();return}
+  showSound('♪ BGM ON','오전 9시 12분, 첫사랑 접속 중 · 끄기',true);
 };
-switcher.onclick=()=>{
-  setSound(!sound);
-  try{localStorage.setItem(soundKey,sound?'on':'off')}catch{}
-  if(sound)playMusic();
-  else music.pause();
-};
+music.onpause=()=>{if(sound && music.paused)waitForTap()};
+function toggleMusic(){
+  if(music.paused || !sound){
+    sound=true;
+    playMusic();
+  }else{
+    sound=false;
+    ++requestId;
+    music.pause();
+    showSound('♪ BGM OFF','배경음악 켜기');
+  }
+}
+switcher.onclick=toggleMusic;
 document.addEventListener('click',activateSound,true);
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse' && e.button===0 && music.paused)activateSound(e);
+},true);
+document.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='mouse' && music.paused)activateSound(e);
+},true);
 document.addEventListener('keydown',e=>{
   if(!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey)activateSound(e);
 },true);
-let defaultSound=true;
-try{defaultSound=localStorage.getItem(soundKey)!=='off'}catch{}
-setSound(defaultSound);
 playMusic();
 const sd=i=>'<img src="assets/sd'+i+'.webp" alt="'+people[i][0]+'">';
 const lineup=()=>'<span class="pixels">'+people.map((_,i)=>sd(i)).join('')+'</span>';
