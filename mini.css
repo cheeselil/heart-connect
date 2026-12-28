@@ -37,7 +37,7 @@ aside,.windows{display:grid;gap:15px;min-width:0}
 .room{background:url(room.svg) center/100% 100%;position:relative;aspect-ratio:320/96;isolation:isolate}
 .room button{width:18%;position:absolute;left:41%;bottom:2%;transition:transform .18s}
 .room button:nth-child(2){left:24%;bottom:10%}.room button:nth-child(3){left:58%;bottom:10%}
-.room img{width:100%;display:block;position:relative;z-index:1;filter:drop-shadow(1px 1px 0 white)}
+.room img{width:100%;display:block;position:relative;z-index:1;image-rendering:pixelated}
 .room button:before{content:'';width:47%;height:10%;background:#a1549661;border-radius:50%;position:absolute;bottom:5%;left:26%}
 .room button[aria-pressed=true]:after{content:'♥';color:#ff478c;font-size:clamp(18px,2vw,28px);text-shadow:2px 2px white,-1px -1px #863482;position:absolute;left:58%;top:-16%;animation:bob 1.2s steps(3) infinite alternate}
 @keyframes bob{to{transform:translateY(-5px)}}
@@ -62,3 +62,4 @@ header{padding:6px 8px}header a{font-size:13px}
 #message button:hover{text-decoration:underline}
 @media(min-width:951px){aside{align-self:stretch;grid-template-rows:auto auto minmax(142px,1fr)}.bestie{display:flex;flex-direction:column}#message{margin:auto 0}}
 @media(max-width:760px){.bestie{grid-row:2}.strip .lights{font-size:15px;letter-spacing:0}}
+img[src^="assets/sd"]{image-rendering:pixelated;image-rendering:crisp-edges}
