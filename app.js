@@ -127,7 +127,7 @@ const rules=[['/일정','앞으로의 학교 일정 확인'],['/단톡','단체 
 const pages={
 character:studentList,
 school:school.markup,
-system:()=>'<div class="box"><b>＞ ＧＡＭＥ ＳＴＡＲＴ</b><p>천화고 2학년 인반, 부반장 후보 추천부터 시작합니다. LOVE.exe에 등록된 세 사람을 만나 보세요. 마음에 드는 사람이 목록에 없다면…… 직접 말을 걸어 보면 어떨까요?</p><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. /시스템끄기를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div><div class="box"><b>크랙 채팅창에서 사용하는 단축어</b>'+rules.map(([c,d])=>'<div class="item"><b>'+c+'</b>'+d+'</div>').join('')+'</div>',
+system:systemGuide.markup,
 special:()=>'<div class="box" style="text-align:center"><h3>오늘의 짝꿍은 누구일까요?</h3>'+lineup()+'<p>딱 한 자리 남은 창가 맨 뒷자리. 그 옆에는……</p><button class="cta" data-draw>♥ 자리 뽑기</button></div>'
 };
 function render(){clearTimeout(timer);dlg.close();let name=location.hash.slice(1).toUpperCase();if(name!=='PROLOGUE'&&!menus.includes(name))name='HOME';
@@ -141,5 +141,6 @@ if(el.id==='close'||'back'in d)closePop();
 if('id'in d)person(+d.id);
 if('yes'in d)person(+d.yes,true);
 if(d.place||d.scene!==undefined||d.zoom||d.jump)school.handle(el);
+if('copyNote' in d)systemGuide.copy(el);
 if('draw'in d){let i;do i=Math.floor(Math.random()*8);while(i===last);last=i;popup('SPECIAL','<img style="width:44%" src="assets/sd'+i+'.webp" alt=""><h2>'+people[i][0]+'</h2><p>“'+people[i][5]+'”</p><button class="option" data-draw>다시 뽑기</button>')}})
 bindDesk();window.onhashchange=render;render();
