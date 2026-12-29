@@ -66,7 +66,7 @@ const systemGuide = (() => {
       </div>
       <div class="box system-start">
         <div><b>＞ ＧＡＭＥ ＳＴＡＲＴ</b><p>천화고 2학년 인반, 부반장 후보 추천부터 시작합니다. LOVE.exe에 등록된 세 사람을 만나 보세요. 마음에 드는 사람이 목록에 없다면…… 직접 말을 걸어 보면 어떨까요?</p></div>
-        <div><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. /시스템끄기를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div>
+        <div><b>＞ ＬＯＡＤ</b><p>날짜, 장소, 친구들과의 관계를 자유롭게 정해서 시작하세요. <span>/시스템끄기</span>를 입력하면 학교 일기로 교제 기록을 이어 갑니다.</p></div>
       </div>
       <div class="system-guides">
         <section class="pane" id="guide-notes" aria-labelledby="notes-title">

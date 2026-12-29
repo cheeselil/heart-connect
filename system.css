@@ -4,6 +4,7 @@
 .system-start{grid-template-columns:1.2fr 1fr;padding:16px 20px}
 .system-start b{color:#9d316d}
 .system-start p{margin:5px 0 0;font-size:15px}
+.system-start span,.notes-tips b{white-space:nowrap}
 .system-start>div+div{border-left:2px dotted #e6c5ea;padding-left:20px}
 .system-guides{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
 .system-guides .pane{scroll-margin-top:12px}
@@ -32,8 +33,9 @@
   width:28px;background:#ffe3f0;border:1px solid #eda3c8;color:#a02a67;border-radius:3px
 }
 .note-row small{display:block;margin-top:2px;font-size:14px;color:#746289}
-.note-toggle b:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 4px 10px;transform:rotate(45deg);border:solid #926ba9;border-width:0 2px 2px 0}
-.note-toggle[aria-expanded=true] b:after{transform:rotate(225deg);margin-bottom:0}
+.note-toggle b{display:inline-block;position:relative;padding-right:18px}
+.note-toggle b:after{content:"";position:absolute;right:1px;top:.41em;width:6px;height:6px;transform:rotate(45deg);border:solid #926ba9;border-width:0 2px 2px 0}
+.note-toggle[aria-expanded=true] b:after{transform:rotate(225deg);top:.64em}
 .note-toggle:hover b,.note-toggle[aria-expanded=true] b{color:#b52b70}
 .note-character{
   display:block;margin:5px 0 0 37px;width:145px;max-width:calc(100% - 37px);
@@ -42,7 +44,7 @@
 }
 .note-main:has(select) .note-toggle{min-height:0}
 .note-text,.note-help{grid-column:1/-1}
-.note-text{margin:12px 0 0;padding:12px;background:#fff8fb;border:1px dashed #d880ab;border-radius:4px;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:15px/1.75 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3f325d;user-select:text;-webkit-user-select:text}
+.note-text{margin:12px 0 0;padding:12px;background:#fff8fb;border:1px dashed #d880ab;border-radius:4px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:15px/1.75 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3f325d;user-select:text;-webkit-user-select:text}
 .note-text::first-line{color:#993264;font:bold 14px/2 Galmuri9,monospace}
 .note-help{font-size:14px;color:#a02a67;margin:8px 0 0}
 .note-copy,.system-jumps button{
@@ -82,7 +84,7 @@
 @media(max-width:410px){
   .system-jumps button{padding:5px;font-size:12px}
   .system-guides h3{font-size:15px}
-  .note-toggle b:after{margin-left:6px}
+  .note-toggle b{padding-right:14px}
 }
 @media(max-width:365px){
   .paper:has(.system-guides)>h2{float:none}
